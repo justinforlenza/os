@@ -1,12 +1,12 @@
 {
   "app": {
-    "version": "4.19.1",
-    "url": "https://repo.protonvpn.com/debian/dists/stable/main/binary-all/proton-vpn-gtk-app_4.19.1_all.deb",
-    "sha256": "08aba883b129feb27314f563d70e318f7d177665371d7f77b73b1092ca31b2fd"
+    "version": "4.20.0",
+    "url": "https://repo.protonvpn.com/debian/dists/stable/main/binary-all/proton-vpn-gtk-app_4.20.0_all.deb",
+    "sha256": "9f84d4d61948484b2df232c7ef9f82b3288cf0093af7b533d9b0a761c68cd8ae"
   },
   "core": {
-    "version": "6.1.2",
-    "url": "https://repo.protonvpn.com/debian/dists/stable/main/binary-amd64/python3-proton-vpn-api-core_6.1.2_amd64.deb",
-    "sha256": "3b773592729d72797652d0ffd85407f1b10b70ecd50c8aab92785a26ce6a6441"
+    "version": "6.2.0",
+    "url": "https://repo.protonvpn.com/debian/dists/stable/main/binary-amd64/python3-proton-vpn-api-core_6.2.0_amd64.deb",
+    "sha256": "76dd04eeee31762f6bb7fdf06d65ed5e2dbb94bd855db7d30d7432dd8aeb4e02"
   }
 }
