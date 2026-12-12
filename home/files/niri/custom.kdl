@@ -15,3 +15,7 @@ binds {
     Ctrl+Alt+Space hotkey-overlay-title="Dictate (hold)" { spawn "hex-ptt"; }
     Mod+E hotkey-overlay-title="Files" { spawn-sh "gtk-launch \"$(xdg-mime query default inode/directory)\""; }
 }
+
+// Start Hex from PATH so it always runs the current build. Hex's own "launch at login" must stay off:
+// it writes ~/.config/autostart with a fixed /nix/store path that goes stale after every update.
+spawn-at-startup "hex" "app" "--hidden"
