@@ -49,6 +49,11 @@ in {
       inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs # FHS build, so MCP servers run via npx/uvx work
       inputs.hex.packages.${pkgs.stdenv.hostPlatform.system}.hex
       stirling-pdf-desktop pangolin-cli
+      # DMS rewrites the icon name "beepertexts" to "beeper" (Flathub's name), so give nixpkgs' icon that name too
+      (runCommand "beeper-icon-alias" { } ''
+        mkdir -p $out/share/icons/hicolor/512x512/apps
+        ln -s ${beeper}/share/icons/hicolor/512x512/apps/beepertexts.png $out/share/icons/hicolor/512x512/apps/beeper.png
+      '')
     ];
     fonts.packages = [ pkgs.nerd-fonts.monaspace ]; # includes Monaspace Neon Nerd Font
     services.netbird.enable = true; # client daemon; the tray UI comes with graphical sessions

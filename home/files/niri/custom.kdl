@@ -19,3 +19,7 @@ binds {
 // Start Hex from PATH so it always runs the current build. Hex's own "launch at login" must stay off:
 // it writes ~/.config/autostart with a fixed /nix/store path that goes stale after every update.
 spawn-at-startup "hex" "app" "--hidden"
+
+// Electron only registers its tray icon if the tray host is already up, and doesn't retry, so wait for DMS's tray.
+// Don't also add ~/.config/autostart/beeper.desktop: it races DMS and Beeper starts with no tray icon.
+spawn-sh-at-startup "until busctl --user status org.kde.StatusNotifierWatcher >/dev/null 2>&1; do sleep 0.5; done; exec beeper --no-sandbox"
